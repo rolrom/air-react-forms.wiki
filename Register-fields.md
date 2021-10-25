@@ -37,4 +37,4 @@ You may have noticed we only provided the result of the register method. That's 
 | defaultValue | string | The input's defaultValue if it was provided. If not, defaults to an empty string. |
 | ref | method | A [React ref callback](https://fr.reactjs.org/docs/refs-and-the-dom.html#callback-refs) |
 
-This example showed you the bare minimum you can do with this library. In the [next section](Validating your forms), we'll discuss how to validate our fields using validation rules.
+This example showed you the bare minimum you can do with this library. In the [next section](Validating-your-forms), we'll discuss how to validate our fields using validation rules.
