@@ -131,6 +131,36 @@ const ValidationForm = () => {
 };
 ```
 
+## Form submission handling
+To ensure fields are valid when submitting your forms, we've included a `handleSubmit` method that triggers validation on all registered fields and prevents the field from being submitted if all fields aren't valid. Here's how to use it :
+
+```tsx
+import { FormProvider, useForm, Validators } from 'air-react-forms';
+
+const ValidationForm = () => {
+    const { formContext, handleSubmit, register } = useForm();
+    const formFields = { ... };
+
+    // This is your custom submit handling method
+    const onSubmit = useCallback((formData) => {
+	console.log(formData);
+    }, []);
+
+    return (
+	<FormProvider context={formContext}>
+	    <form onSubmit={handleSubmit(onSubmit)}>
+		<>
+		    <label htmlFor="firstname">first name</label>
+		    <input type="text" {...register(formFields.firstname)} />
+		</>
+		<input type="submit" />
+	    </form>
+	</FormProvider>
+    );
+};
+```
+
+The `handleSubmit` method takes a callback method parameter (your onSubmit callback in this example). If the form is valid, the callback method is called and provided with `formData`, a bundle of the values from all registered fields neatly organised. This way, you don't have to worry about the way the form works, and only about implementing your features.
 
 ## Providing custom validation
 At the beginning of this article, I said the library makes a couple of validation methods available, but specified you can provide your own validation methods. In order for me to show you how to achieve that, I need to briefly explain how validation is handled. Here we go :
