@@ -43,6 +43,9 @@ With this little addition to our component, users won't be able to submit the fo
 
 > Note: In this example, we used a premade validation method, but you can provide your own validation methods. More on that in the [dedicated section](#Providing-custom-validation)
 
+<br>
+<br>
+
 ## Displaying errors
 Validating your form fields is only one of two requirements for validated forms. As you've perhaps noticed, users are not yet aware of any error in their form filling values. To display said errors, you have two possibilites :
 
@@ -92,6 +95,8 @@ const ValidationForm = () => {
 };
 ```
 
+<br>
+
 ### Using the formContext fields object
 The second, less intuitive way is to use the formContext object. This element holds data used for specific implementations (such as other hooks of our library) and contains a `fields` field, which holds the list of all registered fields. These fields are typescript classes that contain their own `errors` field which the `formState.errors` presented earlier simply bundles into an easy-to-use object.
 
@@ -131,6 +136,9 @@ const ValidationForm = () => {
 };
 ```
 
+<br>
+<br>
+
 ## Form submission handling
 To ensure fields are valid when submitting your forms, we've included a `handleSubmit` method that triggers validation on all registered fields and prevents the field from being submitted if all fields aren't valid. Here's how to use it :
 
@@ -161,6 +169,9 @@ const ValidationForm = () => {
 ```
 
 The `handleSubmit` method takes a callback method parameter (your onSubmit callback in this example). If the form is valid, the callback method is called and provided with `formData`, a bundle of the values from all registered fields neatly organised. This way, you don't have to worry about the way the form works, and only about implementing your features.
+
+<br>
+<br>
 
 ## Providing custom validation
 At the beginning of this article, I said the library makes a couple of validation methods available, but specified you can provide your own validation methods. In order for me to show you how to achieve that, I need to briefly explain how validation is handled. Here we go :
